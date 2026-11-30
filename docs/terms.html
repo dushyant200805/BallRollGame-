@@ -4,33 +4,171 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ball Roll — Terms &amp; Conditions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root { --bg: #ffffff; --fg: #1a1a2e; --accent: #4a6cf7; --muted: #555; --border: #e0e0e0; --card: #f8f9fa; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #0f0f1a; --fg: #e8e8f0; --accent: #6b8cff; --muted: #aaa; --border: #2a2a3a; --card: #1a1a2e; }
+:root {
+  --bg-top: #1e3d58;
+  --bg-bottom: #0f1e2e;
+  --panel: #fff6e6;
+  --panel-ink: #3a2414;
+  --panel-dim: #8a6a4e;
+  --coral: #ff6b4a;
+  --coral-dark: #c4402a;
+  --teal: #2fc4b6;
+  --teal-dark: #1b8a80;
+  --gold: #ffcc33;
+  --gold-dark: #c99300;
+  --cream: #fffaf0;
+  --cream-edge: #d6b68c;
+  --ink: #fff8ec;
+  --ink-dim: #b9c8d6;
+  --tray: #8a5530;
+  --tray-dark: #4b2a13;
+  --danger: #e8445a;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.7; padding: 16px; max-width: 800px; margin: 0 auto; }
-h1 { font-size: 1.8rem; margin: 2rem 0 0.5rem; }
-h2 { font-size: 1.3rem; margin: 2rem 0 0.8rem; color: var(--accent); }
-p { margin: 0.6rem 0; }
-ul { margin: 0.5rem 0 0.5rem 1.5rem; }
-li { margin: 0.3rem 0; }
-.meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; }
-a { color: var(--accent); }
-footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; text-align: center; }
+body {
+  font-family: 'Fredoka', sans-serif;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 16px;
+}
+.container { max-width: 760px; margin: 0 auto; }
+
+/* Ball Roll title header */
+.hero {
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+}
+.hero .ball {
+  display: inline-block;
+  width: 64px; height: 64px;
+  background: radial-gradient(circle at 35% 35%, var(--coral), var(--coral-dark));
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 -3px 6px rgba(0,0,0,0.3);
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  letter-spacing: 1px;
+}
+.hero .subtitle {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-dim);
+  margin-top: 0.3rem;
+}
+.meta {
+  text-align: center;
+  color: var(--ink-dim);
+  font-size: 0.85rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+/* Wooden panel card */
+.panel {
+  background: var(--panel);
+  color: var(--panel-ink);
+  border-radius: 20px;
+  padding: 1.8rem 1.4rem;
+  margin: 1.2rem 0;
+  box-shadow:
+    0 6px 0 var(--cream-edge),
+    0 8px 24px rgba(0,0,0,0.35);
+  border: 2px solid var(--cream-edge);
+}
+.panel p, .panel li { color: var(--panel-ink); line-height: 1.7; }
+.panel a { color: var(--teal-dark); text-decoration: underline; }
+
+h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--coral);
+  margin: 1.6rem 0 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+h2 .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px; height: 30px;
+  background: var(--coral);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.panel > p:first-of-type { margin-top: 0; }
+p { margin: 0.5rem 0; font-weight: 400; }
+ul { margin: 0.5rem 0 0.5rem 1.3rem; }
+li { margin: 0.25rem 0; }
+li::marker { color: var(--teal); }
+strong { font-weight: 600; }
+.intro { font-weight: 500; font-size: 1.05rem; }
+
+/* Contact card */
+.contact-card {
+  background: linear-gradient(135deg, var(--tray), var(--tray-dark));
+  border-radius: 16px;
+  padding: 1.2rem 1.4rem;
+  margin: 1rem 0;
+  color: var(--ink);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.contact-card a { color: var(--gold); }
+.contact-card p { color: var(--ink); margin: 0.3rem 0; }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--ink-dim);
+  font-size: 0.8rem;
+}
+footer a { color: var(--teal); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* Teal highlight chip */
+.chip {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 12px;
+  vertical-align: middle;
+}
 </style>
 </head>
 <body>
 
-<h1>Ball Roll — Terms &amp; Conditions</h1>
+<div class="container">
+
+<div class="hero">
+  <div class="ball"></div>
+  <h1>BALL ROLL</h1>
+  <div class="subtitle">Terms &amp; Conditions</div>
+</div>
 <p class="meta">Last Updated: 30 November 2026</p>
 
-<p>Welcome to <strong>Ball Roll</strong>, a mobile puzzle game developed and operated by <strong>Bothra BuildTech</strong>.</p>
+<div class="panel">
+<p class="intro">Welcome to <strong>Ball Roll</strong>, a mobile puzzle game developed and operated by <strong>Bothra BuildTech</strong>.</p>
 <p>By downloading, installing or using Ball Roll, you agree to these Terms &amp; Conditions. If you do not agree, please discontinue using the application.</p>
+</div>
 
-<h2>1. About the Game</h2>
+<div class="panel">
+<h2><span class="num">1</span> About the Game</h2>
 <p>Ball Roll is a mobile puzzle game in which players solve sliding-ball puzzles, complete levels, unlock rewards, collect coins and customise their gameplay experience.</p>
 <p>The application may include:</p>
 <ul>
@@ -43,13 +181,17 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 <li>Game statistics and achievements.</li>
 </ul>
 <p>Features may be updated, modified or discontinued as the game evolves.</p>
+</div>
 
-<h2>2. Eligibility and Age Requirements</h2>
+<div class="panel">
+<h2><span class="num">2</span> Eligibility and Age Requirements</h2>
 <p>Ball Roll is designed for a general audience aged <strong>13 and above</strong>.</p>
 <p>If you are under the age of 18 (or the age of majority in your jurisdiction), parental or guardian involvement and consent may be required under applicable laws.</p>
 <p>Users must provide accurate information when voluntarily submitting profile information.</p>
+</div>
 
-<h2>3. Player Accounts and Information</h2>
+<div class="panel">
+<h2><span class="num">3</span> Player Accounts and Information</h2>
 <p>Currently, Ball Roll stores all game progress locally on your device without requiring registration. Account-based features may be introduced in the future.</p>
 <p>You must not:</p>
 <ul>
@@ -58,8 +200,10 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 <li>Interfere with the game's operation or servers.</li>
 <li>Use unauthorised software or modified game versions to gain unfair advantages.</li>
 </ul>
+</div>
 
-<h2>4. Coins, Gifts and Virtual Rewards</h2>
+<div class="panel">
+<h2><span class="num">4</span> Coins, Gifts and Virtual Rewards</h2>
 <p>Ball Roll provides virtual coins, gifts, extra moves, balls, sounds, themes and other in-game rewards. These virtual items:</p>
 <ul>
 <li>Are provided for use within the game only.</li>
@@ -69,8 +213,10 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 <li>May be subject to game rules, availability and promotional conditions.</li>
 </ul>
 <p>Rewards obtained through advertisements are subject to successful completion and verification of the relevant advertisement. We reserve the right to correct technical errors, duplicate rewards or fraudulent transactions.</p>
+</div>
 
-<h2>5. Advertisements</h2>
+<div class="panel">
+<h2><span class="num">5</span> Advertisements</h2>
 <p>Ball Roll displays advertisements through <strong>Google AdMob</strong>. Advertisements include:</p>
 <ul>
 <li><strong>Rewarded video advertisements</strong> — optional; players are informed of the reward before choosing to watch.</li>
@@ -78,11 +224,15 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 <li><strong>Banner advertisements</strong> — shown on menu screens only.</li>
 </ul>
 <p>We do not control all content displayed by third-party advertisers. Advertising providers may process certain device and advertising information according to their own privacy policies.</p>
+</div>
 
-<h2>6. In-App Purchases</h2>
+<div class="panel">
+<h2><span class="num">6</span> In-App Purchases</h2>
 <p>The game may offer optional purchases in the future, such as ad removal. If introduced, purchases will be processed through Google Play Billing. Prices, payment terms and refund eligibility are governed by the applicable platform rules. Virtual items are not redeemable for cash.</p>
+</div>
 
-<h2>7. Fair Play and Prohibited Activities</h2>
+<div class="panel">
+<h2><span class="num">7</span> Fair Play and Prohibited Activities</h2>
 <p>Users must not:</p>
 <ul>
 <li>Hack, reverse-engineer or modify the game to gain unauthorised advantages.</li>
@@ -93,33 +243,47 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 <li>Use automated systems to abuse rewards or advertisements.</li>
 </ul>
 <p>We may restrict access to features or take appropriate action when abuse is detected.</p>
+</div>
 
-<h2>8. Intellectual Property</h2>
+<div class="panel">
+<h2><span class="num">8</span> Intellectual Property</h2>
 <p>All original game assets, graphics, designs, sounds, branding, code and other materials owned by Bothra BuildTech are protected by applicable intellectual property laws. You may not reproduce, distribute, modify or commercially exploit these materials without written permission, except where permitted by law.</p>
+</div>
 
-<h2>9. Game Updates and Availability</h2>
+<div class="panel">
+<h2><span class="num">9</span> Game Updates and Availability</h2>
 <p>We may release updates, add levels, change rewards, improve performance or modify existing features. We do not guarantee uninterrupted availability of the game or every feature at all times.</p>
+</div>
 
-<h2>10. Disclaimer and Limitation of Liability</h2>
+<div class="panel">
+<h2><span class="num">10</span> Disclaimer and Limitation of Liability</h2>
 <p>Ball Roll is provided on an "as is" and "as available" basis. To the extent permitted by applicable law, we are not responsible for losses caused by unauthorised modifications, unsupported devices, network failures or third-party service interruptions.</p>
 <p>Nothing in these Terms excludes rights or liabilities that cannot legally be excluded under applicable law, including consumer protection rights under Indian law.</p>
+</div>
 
-<h2>11. Governing Law</h2>
+<div class="panel">
+<h2><span class="num">11</span> Governing Law</h2>
 <p>These Terms are governed by the laws of <strong>India</strong>. Any disputes shall be subject to the jurisdiction of the competent courts in India.</p>
+</div>
 
-<h2>12. Changes to These Terms</h2>
+<div class="panel">
+<h2><span class="num">12</span> Changes to These Terms</h2>
 <p>We may update these Terms when the game or applicable legal requirements change. The revised version will be published with an updated "Last Updated" date. Continued use of the game after changes constitutes acceptance of the revised Terms.</p>
+</div>
 
-<h2>13. Contact Information</h2>
-<div class="card">
+<div class="panel">
+<h2><span class="num">13</span> Contact Information</h2>
+<div class="contact-card">
 <p><strong>Developer:</strong> Bothra BuildTech</p>
 <p><strong>Email:</strong> <a href="mailto:supportbothrabuildtech@gmail.com">supportbothrabuildtech@gmail.com</a></p>
 </div>
+</div>
 
 <footer>
-<p>&copy; 2026 Bothra BuildTech. All rights reserved.</p>
-<p><a href="privacy.html">Privacy Policy</a></p>
+  <p>&copy; 2026 Bothra BuildTech. All rights reserved.</p>
+  <p><a href="privacy.html">Privacy Policy</a></p>
 </footer>
 
+</div>
 </body>
 </html>

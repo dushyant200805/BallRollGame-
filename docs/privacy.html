@@ -4,38 +4,198 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ball Roll — Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root { --bg: #ffffff; --fg: #1a1a2e; --accent: #4a6cf7; --muted: #555; --border: #e0e0e0; --card: #f8f9fa; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #0f0f1a; --fg: #e8e8f0; --accent: #6b8cff; --muted: #aaa; --border: #2a2a3a; --card: #1a1a2e; }
+:root {
+  --bg-top: #1e3d58;
+  --bg-bottom: #0f1e2e;
+  --panel: #fff6e6;
+  --panel-ink: #3a2414;
+  --panel-dim: #8a6a4e;
+  --coral: #ff6b4a;
+  --coral-dark: #c4402a;
+  --teal: #2fc4b6;
+  --teal-dark: #1b8a80;
+  --gold: #ffcc33;
+  --gold-dark: #c99300;
+  --cream: #fffaf0;
+  --cream-edge: #d6b68c;
+  --ink: #fff8ec;
+  --ink-dim: #b9c8d6;
+  --tray: #8a5530;
+  --tray-dark: #4b2a13;
+  --danger: #e8445a;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.7; padding: 16px; max-width: 800px; margin: 0 auto; }
-h1 { font-size: 1.8rem; margin: 2rem 0 0.5rem; }
-h2 { font-size: 1.3rem; margin: 2rem 0 0.8rem; color: var(--accent); }
-h3 { font-size: 1.1rem; margin: 1.2rem 0 0.5rem; }
-p { margin: 0.6rem 0; }
-ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
-li { margin: 0.3rem 0; }
-.meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; }
-.purpose { font-style: italic; color: var(--muted); margin: 0.3rem 0 0.8rem; }
-a { color: var(--accent); }
-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-th, td { text-align: left; padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--border); }
-th { font-weight: 600; }
-footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; text-align: center; }
+body {
+  font-family: 'Fredoka', sans-serif;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 16px;
+}
+.container { max-width: 760px; margin: 0 auto; }
+
+.hero {
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+}
+.hero .ball {
+  display: inline-block;
+  width: 64px; height: 64px;
+  background: radial-gradient(circle at 35% 35%, var(--teal), var(--teal-dark));
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 -3px 6px rgba(0,0,0,0.3);
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  letter-spacing: 1px;
+}
+.hero .subtitle {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-dim);
+  margin-top: 0.3rem;
+}
+.meta {
+  text-align: center;
+  color: var(--ink-dim);
+  font-size: 0.85rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.panel {
+  background: var(--panel);
+  color: var(--panel-ink);
+  border-radius: 20px;
+  padding: 1.8rem 1.4rem;
+  margin: 1.2rem 0;
+  box-shadow:
+    0 6px 0 var(--cream-edge),
+    0 8px 24px rgba(0,0,0,0.35);
+  border: 2px solid var(--cream-edge);
+}
+.panel p, .panel li { color: var(--panel-ink); line-height: 1.7; }
+.panel a { color: var(--teal-dark); text-decoration: underline; }
+
+h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--coral);
+  margin: 1.6rem 0 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+h2:first-child { margin-top: 0; }
+h2 .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px; height: 30px;
+  background: var(--coral);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  margin: 1.2rem 0 0.4rem;
+}
+p { margin: 0.5rem 0; font-weight: 400; }
+ul, ol { margin: 0.5rem 0 0.5rem 1.3rem; }
+li { margin: 0.25rem 0; }
+li::marker { color: var(--teal); }
+strong { font-weight: 600; }
+.intro { font-weight: 500; font-size: 1.05rem; }
+.purpose {
+  font-style: italic;
+  color: var(--panel-dim);
+  font-size: 0.9rem;
+  margin: 0.3rem 0 0.8rem;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--teal);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+th {
+  background: linear-gradient(135deg, var(--tray), var(--tray-dark));
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+}
+td {
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--cream-edge);
+  color: var(--panel-ink);
+}
+
+.contact-card {
+  background: linear-gradient(135deg, var(--tray), var(--tray-dark));
+  border-radius: 16px;
+  padding: 1.2rem 1.4rem;
+  margin: 1rem 0;
+  color: var(--ink);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.contact-card a { color: var(--gold); }
+.contact-card p { color: var(--ink); margin: 0.3rem 0; }
+
+.choice-box {
+  background: rgba(47, 196, 182, 0.08);
+  border: 1px solid var(--teal);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  margin: 0.6rem 0;
+}
+.choice-box li { color: var(--panel-ink); }
+
+footer {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--ink-dim);
+  font-size: 0.8rem;
+}
+footer a { color: var(--teal); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 
-<h1>Ball Roll — Privacy Policy</h1>
+<div class="container">
+
+<div class="hero">
+  <div class="ball"></div>
+  <h1>BALL ROLL</h1>
+  <div class="subtitle">Privacy Policy</div>
+</div>
 <p class="meta">Last Updated: 30 November 2026</p>
 
-<p>This Privacy Policy explains how <strong>Bothra BuildTech</strong>, the developer of Ball Roll, collects, uses, stores and shares information when you use our mobile game.</p>
+<div class="panel">
+<p class="intro">This Privacy Policy explains how <strong>Bothra BuildTech</strong>, the developer of Ball Roll, collects, uses, stores and shares information when you use our mobile game.</p>
 <p>We aim to collect only the information needed to operate, secure and improve the game.</p>
+</div>
 
-<h2>1. Information We May Collect</h2>
+<div class="panel">
+<h2><span class="num">1</span> Information We May Collect</h2>
 <p>Depending on the features you use and the permissions you provide, we may collect the following categories of information.</p>
 
 <h3>A. Device and Technical Information</h3>
@@ -90,8 +250,10 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 <li>General region (voluntarily provided).</li>
 </ul>
 <p class="purpose">Purpose: Understand our player community and improve game design. This information is always optional and never required for gameplay.</p>
+</div>
 
-<h2>2. How We Use Your Information</h2>
+<div class="panel">
+<h2><span class="num">2</span> How We Use Your Information</h2>
 <ol>
 <li>Operate and maintain Ball Roll.</li>
 <li>Save game progress locally on your device.</li>
@@ -106,8 +268,10 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 <li>Meet applicable legal obligations.</li>
 </ol>
 <p>We will not use personal information for unrelated purposes without an appropriate legal basis and any required consent.</p>
+</div>
 
-<h2>3. Advertising and Third-Party Services</h2>
+<div class="panel">
+<h2><span class="num">3</span> Advertising and Third-Party Services</h2>
 <p>Ball Roll integrates the following third-party services:</p>
 <table>
 <tr><th>Service</th><th>Purpose</th></tr>
@@ -120,8 +284,10 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
 <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Google AdMob &amp; Privacy</a></li>
 </ul>
+</div>
 
-<h2>4. How We Share Information</h2>
+<div class="panel">
+<h2><span class="num">4</span> How We Share Information</h2>
 <p>We may share limited information with:</p>
 <ul>
 <li>Advertising providers (Google AdMob).</li>
@@ -129,17 +295,23 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 <li>Government or regulatory authorities where legally required.</li>
 </ul>
 <p><strong>We do not sell personal information to third parties.</strong></p>
+</div>
 
-<h2>5. Data Storage and Security</h2>
+<div class="panel">
+<h2><span class="num">5</span> Data Storage and Security</h2>
 <p>Currently, all game progress is stored <strong>locally on your device</strong>. No game data is transmitted to our own servers.</p>
 <p>Advertising and analytics data may be processed by Google according to their security standards.</p>
 <p>We use appropriate technical safeguards to protect information against unauthorised access, loss or disclosure. No electronic storage or transmission system can be guaranteed to be completely secure.</p>
+</div>
 
-<h2>6. Data Retention</h2>
+<div class="panel">
+<h2><span class="num">6</span> Data Retention</h2>
 <p>Local game data is retained on your device until you uninstall the app or clear app data.</p>
 <p>Data processed by third-party advertising and analytics providers is retained according to their own policies.</p>
+</div>
 
-<h2>7. Your Privacy Choices and Rights</h2>
+<div class="panel">
+<h2><span class="num">7</span> Your Privacy Choices and Rights</h2>
 <p>Depending on applicable law (including the Indian Digital Personal Data Protection Act 2023, GDPR, and others), you may have rights to:</p>
 <ul>
 <li>Know what personal information is being processed.</li>
@@ -150,35 +322,47 @@ footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--bord
 <li>Raise privacy-related complaints with the relevant authority.</li>
 </ul>
 <p>You can also:</p>
+<div class="choice-box">
 <ul>
-<li><strong>Reset your Advertising ID</strong> in your device's Settings &gt; Google &gt; Ads.</li>
-<li><strong>Opt out of personalised ads</strong> in the same settings screen.</li>
-<li><strong>Manage consent</strong> through the in-app consent dialog (re-accessible via Settings &gt; Privacy in the game, if available).</li>
+<li><strong>Reset your Advertising ID</strong> — Settings &gt; Google &gt; Ads on your device.</li>
+<li><strong>Opt out of personalised ads</strong> — in the same settings screen.</li>
+<li><strong>Manage consent</strong> — through the in-app consent dialog (re-accessible via Settings &gt; Privacy in the game, if available).</li>
 </ul>
+</div>
 <p>To submit a data request, contact us at the email below. We may need to verify your identity before taking action.</p>
+</div>
 
-<h2>8. Children's Privacy</h2>
+<div class="panel">
+<h2><span class="num">8</span> Children's Privacy</h2>
 <p>Ball Roll is designed for a general audience aged <strong>13 and above</strong>.</p>
 <p>We do not knowingly collect personal information from children under 13 without verifiable parental consent.</p>
 <p>If you are a parent or guardian and believe your child has provided personal information without consent, please contact us and we will take steps to remove the information.</p>
+</div>
 
-<h2>9. International Data Processing</h2>
+<div class="panel">
+<h2><span class="num">9</span> International Data Processing</h2>
 <p>Our third-party service providers (such as Google) may process information in locations outside your country. Where applicable, appropriate safeguards are used in compliance with data protection requirements.</p>
+</div>
 
-<h2>10. Changes to This Privacy Policy</h2>
+<div class="panel">
+<h2><span class="num">10</span> Changes to This Privacy Policy</h2>
 <p>We may update this Policy to reflect changes in the game, advertising services or legal requirements. The updated Policy will be published with a revised "Last Updated" date.</p>
+</div>
 
-<h2>11. Contact Us</h2>
-<div class="card">
+<div class="panel">
+<h2><span class="num">11</span> Contact Us</h2>
+<div class="contact-card">
 <p>For questions, data access requests, correction requests, deletion requests or privacy complaints:</p>
 <p><strong>Developer:</strong> Bothra BuildTech</p>
 <p><strong>Email:</strong> <a href="mailto:supportbothrabuildtech@gmail.com">supportbothrabuildtech@gmail.com</a></p>
 </div>
+</div>
 
 <footer>
-<p>&copy; 2026 Bothra BuildTech. All rights reserved.</p>
-<p><a href="terms.html">Terms &amp; Conditions</a></p>
+  <p>&copy; 2026 Bothra BuildTech. All rights reserved.</p>
+  <p><a href="terms.html">Terms &amp; Conditions</a></p>
 </footer>
 
+</div>
 </body>
 </html>
